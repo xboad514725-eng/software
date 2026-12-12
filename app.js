@@ -9,9 +9,36 @@
   var schoolName = function (id) { var s = SCHOOLS.filter(function (x) { return x.id === id; })[0]; return s ? s.name : ""; };
 
   /* ---------- photo slots ---------- */
-  function phHTML(slot, note) {
-    return '<div class="ph" data-slot="' + slot + '">' +
-      '<div class="ph-label"><b>Photo slot</b>photos/' + slot + '.jpg<br>' + (note || "1:1 · 1200 px") + '</div>' +
+  /* Engraved line-art placeholders: deliberate, not "missing image". */
+  var GLYPHS = {
+    medallion: '<path d="M8.6 3 12 5.6 15.4 3"/><circle cx="12" cy="13" r="4.7"/><path d="M12 10.2v5.6"/>',
+    necklace: '<path d="M6 4c1.4 4.6 3.4 7 6 8.4 2.6-1.4 4.6-3.8 6-8.4"/><path d="M12 12.2l1.6 2.6-1.6 2.6-1.6-2.6z"/>',
+    ring: '<circle cx="12" cy="14" r="4.4"/><ellipse cx="12" cy="8.2" rx="2.3" ry="1.7"/>',
+    earrings: '<path d="M9 3.2v6"/><circle cx="9" cy="12" r="2.3"/><path d="M15 3.2v6"/><circle cx="15" cy="12" r="2.3"/>',
+    tee: '<path d="M8.4 4 12 5.6 15.6 4l3.4 2.6-2 3-1.4-.8v10.6H8.4V8.8l-1.4.8-2-3z"/>',
+    hoodie: '<path d="M8.4 4.6 12 6 15.6 4.6l3.4 2.6-2 3-1.4-.8V20H8.4V9.4l-1.4.8-2-3z"/><path d="M9.4 4.6c.6 2 1.6 3 2.6 3s2-1 2.6-3"/>',
+    tote: '<rect x="5" y="7.6" width="14" height="12.4" rx=".6"/><path d="M9 7.6V6a3 3 0 0 1 6 0v1.6"/>',
+    poster: '<rect x="5.4" y="3.6" width="13.2" height="16.8" rx=".4"/><path d="M5.4 16.4h13.2"/><path d="M8.4 7.4h7.2"/>',
+    mug: '<path d="M5.6 6.4h9.2v11.2a2 2 0 0 1-2 2H7.6a2 2 0 0 1-2-2z"/><path d="M14.8 9h1.8a2.6 2.6 0 0 1 0 5.2h-1.8"/>',
+    mousepad: '<rect x="2.8" y="7.6" width="18.4" height="9.2" rx="1.2"/><path d="M6.6 12.8c1.8-2.2 3.4-2.6 5.4-.8s3.6 1.4 5.4-.8"/>',
+    notebook: '<rect x="6" y="3.6" width="12" height="16.8" rx=".6"/><path d="M9.4 3.6v16.8"/><path d="M15.4 3.6v5.4l-1.4-1-1.4 1V3.6"/>',
+    case: '<rect x="6.2" y="2.8" width="11.6" height="18.4" rx="1.8"/><circle cx="12" cy="9.2" r="2.2"/><path d="M9.4 17.4h5.2"/>',
+    deck: '<rect x="6.4" y="5.4" width="8.4" height="12.4" rx=".8" transform="rotate(-8 12 12)"/><rect x="9.4" y="6" width="8.4" height="12.4" rx=".8" transform="rotate(6 12 12)"/>',
+    figure: '<circle cx="12" cy="5.6" r="2.2"/><path d="M12 8v6.4"/><path d="M8.4 10.4 12 9l3.6 1.4"/><path d="M12 14.4 9.6 20M12 14.4 14.4 20"/>',
+    pins: '<rect x="4.4" y="6" width="15.2" height="12" rx="1"/><circle cx="8.6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="15.4" cy="12" r="1.8"/>'
+  };
+  var GLYPH_LABELS = {
+    medallion: "Medallion", necklace: "Necklace", ring: "Ring", earrings: "Earrings", tee: "T-shirt",
+    hoodie: "Hoodie", tote: "Tote bag", poster: "Poster", mug: "Tankard", mousepad: "Mousepad",
+    notebook: "Notebook", case: "Phone case", deck: "Card deck", figure: "Figure", pins: "Pin set"
+  };
+
+  function phHTML(slot, glyph) {
+    var g = GLYPHS[glyph] || GLYPHS.medallion;
+    var name = GLYPH_LABELS[glyph] || "Piece";
+    return '<div class="ph" data-slot="' + slot + '" title="photos/' + slot + '.jpg">' +
+      '<svg class="ph-glyph" viewBox="0 0 24 24" aria-hidden="true">' + g + '</svg>' +
+      '<span class="ph-name">' + name + '</span>' +
       '</div>';
   }
   function hydratePhotos(root) {
@@ -33,7 +60,7 @@
     return '<article class="card">' +
       (rank ? '<span class="rank">' + rank + '</span>' : '') +
       '<button class="card-main" type="button" data-open="' + p.id + '" aria-label="' + p.name + ', ' + money(p.price) + ' EGP">' +
-        phHTML(p.slot) +
+        phHTML(p.slot, p.glyph) +
         '<div class="card-body"><h3>' + p.name + '</h3><p class="card-meta">' + meta + '</p></div>' +
       '</button>' +
       '<div class="card-foot">' +
@@ -89,7 +116,7 @@
       var items = set.items.map(byId).filter(Boolean);
       var sum = items.reduce(function (n, p) { return n + p.price; }, 0);
       var strip = '<div class="set-strip" style="grid-template-columns:repeat(' + items.length + ',1fr)">' + items.map(function (p) {
-        return '<div class="ph" data-slot="' + p.slot + '"><div class="ph-label">' + p.slot + '</div></div>';
+        return phHTML(p.slot, p.glyph);
       }).join("") + '</div>';
       return '<article class="gift">' + strip +
         '<div class="gift-body"><h3>' + set.name + '</h3>' +
@@ -112,7 +139,7 @@
       p.sizes.map(function (s) { return '<button class="size" type="button" data-size="' + s + '" aria-pressed="false">' + s + '</button>'; }).join("") +
       '</div></div>' : '';
     $("#sheetBody").innerHTML =
-      phHTML(p.slot) +
+      phHTML(p.slot, p.glyph) +
       '<div class="sheet-info">' +
         '<p class="spec">' + schoolName(p.school) + ' · ' + (CATEGORIES.filter(function (c) { return c.id === p.cat; })[0] || {}).name + '</p>' +
         '<h2 id="sheetTitle">' + p.name + '</h2>' +
@@ -247,7 +274,7 @@
     body.innerHTML = cart.map(function (l, i) {
       var p = byId(l.id); if (!p) return "";
       return '<div class="line">' +
-        '<div class="ph" data-slot="' + p.slot + '"><div class="ph-label">' + p.slot + '</div></div>' +
+        phHTML(p.slot, p.glyph) +
         '<div><h4>' + p.name + '</h4><p class="meta">' + (l.size ? "Size " + l.size + " · " : "") + schoolName(p.school) + '</p>' +
           '<div class="qty"><button type="button" data-qty="-1" data-i="' + i + '" aria-label="One less">−</button>' +
           '<span>' + l.qty + '</span>' +
