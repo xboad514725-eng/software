@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>a letter for you</title>
+<meta name="description" content="A little letter, for you.">
+<meta name="theme-color" content="#3d1420">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Style+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<div class="edge edge--l" aria-hidden="true"></div>
+<div class="edge edge--r" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================================================
+     1. the message that arrives
+     ============================================================ -->
+<div class="msg" id="msg" role="button" tabindex="0" aria-label="Open the letter">
+  <div class="msg__phone">
+    <div class="msg__status">
+      <span id="clock">1:14</span>
+      <span class="msg__sys"><i></i><i></i><i></i></span>
+    </div>
+
+    <div class="msg__head">
+      <span class="msg__avatar" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><rect x="7" y="12" width="26" height="17" rx="2.5" fill="#f4e8d2"/><path d="M7.6 13.4 20 22.6l12.4-9.2" fill="none" stroke="#8a5a44" stroke-width="1.6"/></svg>
+      </span>
+      <span class="msg__who">
+        <b id="sender">a little letter</b>
+        <i>now</i>
+      </span>
+    </div>
+
+    <div class="msg__body">
+      <p class="msg__day">today</p>
+      <div class="bubble" id="bubble">
+        <span class="bubble__thumb" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbf1dd"/><stop offset="1" stop-color="#e7d3b3"/>
+              </linearGradient>
+            </defs>
+            <rect x="16" y="34" width="88" height="56" rx="5" fill="url(#eg)"/>
+            <path d="M18 36 60 66 102 36" fill="#efdfc4" stroke="#c9a86a" stroke-width="1.4"/>
+            <path d="M18 88 46 62M102 88 74 62" stroke="#d8bd93" stroke-width="1.2" fill="none"/>
+            <circle cx="60" cy="64" r="9.5" fill="#7d1f34"/>
+            <circle cx="60" cy="64" r="6.4" fill="none" stroke="#9d3c4e" stroke-width="1"/>
+            <path d="M60 68.5c-3.4-2.6-5.2-4.4-5.2-6.3a2.6 2.6 0 0 1 5.2-.6 2.6 2.6 0 0 1 5.2.6c0 1.9-1.8 3.7-5.2 6.3Z" fill="#c9a86a"/>
+            <text x="60" y="26" text-anchor="middle" font-family="Style Script, cursive" font-size="15" fill="#7a5540">open me</text>
+          </svg>
+        </span>
+        <span class="bubble__meta">
+          <b id="msgTitle">you got a mail!</b>
+          <span id="msgSub">open me</span>
+          <em id="msgDomain">a little letter</em>
+        </span>
+        <span class="bubble__chev" aria-hidden="true">&rsaquo;</span>
+      </div>
+      <p class="msg__hint">tap to open</p>
+    </div>
+
+    <div class="msg__input" aria-hidden="true">
+      <span class="msg__field">Message</span>
+      <span class="msg__icons"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     2. the envelope and the birthday page
+     ============================================================ -->
+<main class="page" id="page">
+
+  <section class="hero" id="hero">
+    <div class="hero__copy">
+      <p class="eyebrow" id="eyebrow">to the most beautiful person</p>
+      <h1 class="name" id="name">Your Name</h1>
+      <p class="eyebrow eyebrow--sub" id="birthday">happy birthday, love</p>
+    </div>
+
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="env__scene">
+        <div class="env__back"></div>
+
+        <div class="env__photos" aria-hidden="true">
+          <figure class="pol pol--a"><img id="heroPhotoA" alt=""></figure>
+          <figure class="pol pol--b"><img id="heroPhotoB" alt=""></figure>
+        </div>
+
+        <div class="env__note" aria-hidden="true">
+          <span class="env__note-script">for you</span>
+          <span class="env__note-rule"></span>
+        </div>
+
+        <div class="env__front">
+          <svg class="env__hair" viewBox="0 0 100 54" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L50 34 L100 0" fill="none" stroke="rgba(195,164,95,.5)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <div class="env__flap">
+          <svg class="env__hair" viewBox="0 0 100 66" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L50 66 L100 0" fill="none" stroke="rgba(195,164,95,.45)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <span class="seal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5c-4.6-3.6-7-6-7-8.6a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 2.6-2.4 5-7 8.6Z" fill="currentColor"/></svg>
+        </span>
+      </div>
+      <p class="env__prompt" id="prompt">open me!</p>
+    </div>
+
+    <button class="pill" id="love" type="button">i love u</button>
+    <p class="scrollhint" aria-hidden="true"><span></span>scroll</p>
+  </section>
+
+  <!-- ============================ our song ============================ -->
+  <section class="section song" id="song">
+    <h2 class="script" id="songTitle">our song</h2>
+    <div class="cassette" id="cassette">
+      <span class="cassette__label" id="songLabel">for you</span>
+      <div class="cassette__window">
+        <div class="reel reel--l"><span></span></div>
+        <div class="reel reel--r"><span></span></div>
+        <span class="cassette__bridge"></span>
+      </div>
+      <div class="cassette__deck">
+        <button class="play" id="play" type="button" aria-label="Play">
+          <svg class="play__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="play__pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
+        </button>
+        <div class="deck__right">
+          <div class="track" id="track" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="track__rail"></span>
+            <span class="track__fill" id="trackFill"></span>
+            <span class="track__thumb" id="trackThumb"></span>
+          </div>
+          <div class="deck__times">
+            <span class="time" id="timeNow">0:00</span>
+            <span class="time" id="timeEnd">0:00</span>
+          </div>
+        </div>
+      </div>
+      <p class="cassette__note" id="songNote" hidden>add your song: put the file next to this page and name it in config.js</p>
+      <audio id="audio" preload="metadata" playsinline></audio>
+    </div>
+  </section>
+
+  <!-- ============================ video ============================ -->
+  <section class="section video" id="video" hidden>
+    <div class="video__frame">
+      <video id="clip" playsinline controls preload="metadata"></video>
+    </div>
+    <p class="video__caption" id="videoCaption">the little things.</p>
+  </section>
+
+  <!-- ============================ the letter ============================ -->
+  <section class="section letter" id="letter">
+    <div class="letter__card">
+      <div class="letter__inner">
+        <p class="letter__greeting" id="letterGreeting">To my favorite person,</p>
+        <p class="letter__body" id="letterBody"></p>
+        <p class="letter__sign" id="letterSign">always yours</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ the collage ============================ -->
+  <section class="section collage" id="collage">
+    <h2 class="caps" id="collageTitle">my fav pics<br>of you</h2>
+    <div class="collage__field" id="collageField"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="foot__line">made with love</p>
+    <button class="foot__again" id="again" type="button">open it again</button>
+  </footer>
+
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <img id="lightboxImg" alt="">
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
