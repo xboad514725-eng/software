@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo — مستلزمات قطط في الأقصر</title>
+<meta name="description" content="معاينة ستاتيك لمتجر Solo. السلة شغالة في المتصفح، والطلبات مش بتتحفظ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%233a2a22'/%3E%3Cpath d='M10 20 8 8l10 6h12l10-6-2 12c1.4 2.6 2 5.3 2 8 0 7.7-7.2 12-16 12S8 35.7 8 28c0-2.7.6-5.4 2-8Z' fill='%23e2703a'/%3E%3C/svg%3E">
+<style>
+/* Solo — static preview. Warm cream and beige, orange accent, charcoal text. */
+:root {
+  --cream: #f7efe1;
+  --sand: #efe3ce;
+  --card: #fffcf6;
+  --ink: #22201d;
+  --ink-soft: #57514a;
+  --line: #dcd1be;
+  --orange: #bf5a34;
+  --orange-deep: #a34a29;
+  --display: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.15; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+.bar { position: sticky; top: 0; z-index: 20; background: rgba(251, 243, 231, .96); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+.bar-in { display: flex; align-items: center; gap: 8px; padding: 10px 0; }
+.logo { display: flex; align-items: center; gap: 8px; }
+.logo img { width: 28px; height: 28px; }
+.logo span { font-family: var(--display); font-size: 24px; letter-spacing: -.01em; }
+.bar nav { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
+.link { font-size: 14px; color: var(--ink-soft); padding: 8px; white-space: nowrap; }
+.link:hover { color: var(--orange); }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 14px; color: var(--ink-soft); }
+.pill:hover { border-color: var(--orange); color: var(--orange); }
+.cart-btn { border-radius: 999px; background: var(--ink); color: var(--card); padding: 8px 16px; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+.cart-btn:hover { background: var(--orange); }
+.count { background: var(--orange); border-radius: 999px; padding: 0 6px; font-size: 12px; font-weight: 600; min-width: 20px; text-align: center; }
+
+.notice { margin: 16px 0 0; border: 1px solid rgba(226, 112, 58, .35); background: var(--card); border-radius: 16px; padding: 12px 16px; font-size: 14px; color: var(--ink-soft); }
+
+.hero { display: grid; gap: 28px; padding: 32px 0 40px; align-items: center; }
+@media (min-width: 780px) { .hero { grid-template-columns: 1fr 1fr; gap: 40px; padding: 56px 0; } }
+.eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--orange); }
+.hero h1 { font-size: 40px; margin: 12px 0 0; }
+@media (min-width: 780px) { .hero h1 { font-size: 60px; } }
+.hero p.sub { margin-top: 16px; color: var(--ink-soft); max-width: 46ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 24px; font-size: 14px; font-weight: 600; }
+.btn-primary { background: var(--orange); color: var(--card); }
+.btn-primary:hover { background: var(--orange-deep); }
+.btn-ghost { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+.trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: 14px; color: var(--ink-soft); }
+.hero-art { position: relative; }
+.hero-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 40px; border: 1px solid var(--line); background: var(--sand); }
+.badge { position: absolute; inset-inline-start: 24px; bottom: -16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 16px; }
+.badge small { display: block; font-size: 12px; color: var(--ink-soft); }
+.badge strong { color: var(--orange); font-size: 18px; }
+
+.section { padding: 28px 0; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.section h2 { font-size: 26px; }
+.section .hint { font-size: 14px; color: var(--ink-soft); }
+.cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+@media (min-width: 720px) { .cats { grid-template-columns: repeat(5, 1fr); } }
+.cat { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 18px 12px; text-align: center; }
+.cat:hover { border-color: var(--orange); }
+.cat strong { display: block; font-size: 14px; }
+.cat span { font-size: 12px; color: var(--ink-soft); }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+.card { border: 1px solid var(--line); background: var(--card); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
+.card:hover { border-color: var(--orange); }
+.card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--sand); }
+.card-body { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.card-body strong { font-size: 14px; }
+.card-body .spec { font-size: 12px; color: var(--ink-soft); }
+.card-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.price { color: var(--orange); font-weight: 700; }
+.add { background: var(--ink); color: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.add:hover { background: var(--orange); }
+
+.band { margin: 24px 0; border: 1px solid var(--line); background: var(--card); border-radius: 24px; padding: 24px; display: grid; gap: 16px; }
+@media (min-width: 720px) { .band { grid-template-columns: repeat(3, 1fr); } }
+.band strong { display: block; }
+.band p { font-size: 14px; color: var(--ink-soft); }
+
+footer { margin-top: 56px; border-top: 1px solid var(--line); background: var(--sand); }
+.foot { display: grid; gap: 28px; padding: 40px 0; }
+@media (min-width: 720px) { .foot { grid-template-columns: repeat(3, 1fr); } }
+.foot p, .foot a { font-size: 14px; color: var(--ink-soft); }
+.foot strong { color: var(--ink); display: block; margin-bottom: 8px; }
+.foot .brand { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-size: 20px; color: var(--ink); }
+.foot .brand img { width: 22px; height: 22px; }
+
+.cart { position: fixed; inset-block: 0; inset-inline-end: 0; width: min(420px, 100%); background: var(--cream); border-inline-start: 1px solid var(--line); transform: translateX(100%); transition: transform .28s ease; z-index: 40; display: flex; flex-direction: column; padding: 20px; overflow-y: auto; }
+html[dir="rtl"] .cart { transform: translateX(-100%); }
+html[dir="rtl"] .cart[aria-hidden="false"], .cart[aria-hidden="false"] { transform: translateX(0); }
+.cart h3 { font-size: 22px; }
+.cart-head { display: flex; align-items: center; justify-content: space-between; }
+.cart-line { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 12px; margin-top: 12px; }
+.cart-line .info { flex: 1; }
+.cart-line strong { font-size: 14px; display: block; }
+.cart-line .spec { display: block; font-size: 12px; color: var(--ink-soft); }
+.cart-line .price { font-size: 14px; }
+.stepper { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
+.stepper button { padding: 4px 12px; color: var(--ink-soft); }
+.stepper span { min-width: 28px; text-align: center; font-size: 14px; }
+.totals { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+.row { display: flex; justify-content: space-between; margin-top: 6px; }
+.row.grand { font-size: 16px; font-weight: 700; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 10px; }
+.row.grand span:last-child { color: var(--orange); }
+select { width: 100%; margin-top: 8px; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px; font: inherit; color: var(--ink); }
+.cart-note { margin-top: 12px; background: var(--sand); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--ink-soft); }
+.scrim { position: fixed; inset: 0; background: rgba(58, 42, 34, .35); z-index: 30; display: none; }
+.scrim[aria-hidden="false"] { display: block; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<aside id="cart" class="cart" aria-hidden="true"></aside>
+<script>window.SOLO = {"brand":"Solo","delivery":{"insideCents":2500,"outsideCents":6000,"freeOverCents":60000},"categories":[{"id":"dry","nameAr":"دراي فود","nameEn":"Dry food","sort":0},{"id":"wet","nameAr":"أكل معلّب","nameEn":"Wet food","sort":10},{"id":"litter","nameAr":"رمل","nameEn":"Litter","sort":20},{"id":"boxes","nameAr":"صناديق رمل","nameEn":"Litter boxes","sort":30},{"id":"toys","nameAr":"لعب","nameEn":"Toys","sort":40},{"id":"gear","nameAr":"إكسسوارات","nameEn":"Gear","sort":50},{"id":"travel","nameAr":"شنط وبوكسات سفر","nameEn":"Carriers","sort":60}],"home":[{"slug":"dry-adult","kind":"single","category":"dry","image":"../solo/../solo/img/2-dry-adult.jpg","nameAr":"دراي فود دجاج للكبار","nameEn":"Adult chicken","specAr":"1.5 كجم · 5 كجم","specEn":"1.5 kg · 5 kg","blurbAr":"أكل كل يوم لقط خلاص كبر، بس لسه بياكل زي الصغير. الدجاج أول مكوّن، 32% بروتين، ومن غير ألوان صناعية.","blurbEn":"Everyday kibble for a grown cat who still eats like a kitten. Chicken first, 32% protein, no added colour.","bestSeller":true,"sort":0,"partsTotalCents":null,"contents":[],"variants":[{"sku":"dry-adult-1.5","labelAr":"1.5 كجم","labelEn":"1.5 kg","priceCents":42000,"isDefault":true,"sort":0},{"sku":"dry-adult-5","labelAr":"5 كجم","labelEn":"5 kg","priceCents":115000,"isDefault":false,"sort":10}]},{"slug":"wet-tuna","kind":"single","category":"wet","image":"../solo/img/6-wet-tuna.jpg","nameAr":"تونة في جيلي 80 جم","nameEn":"Tuna in jelly, 80 g","specAr":"80 جم · علبة","specEn":"80 g can","blurbAr":"شرايح تونة في جيلي طري. العلبة اللي أغلب القطط هتاكلها من أول مرة.","blurbEn":"Whole tuna flakes in a soft jelly. The can most cats will eat on the first try.","bestSeller":true,"sort":40,"partsTotalCents":null,"contents":[],"variants":[{"sku":"wet-tuna-1","labelAr":"علبة","labelEn":"One can","priceCents":4500,"isDefault":true,"sort":0},{"sku":"wet-tuna-12","labelAr":"12 علبة","labelEn":"12 cans","priceCents":48000,"isDefault":false,"sort":10}]},{"slug":"litter-bentonite","kind":"single","category":"litter","image":"../solo/img/9-litter-bentonite.jpg","nameAr":"رمل بنتونيت متكتّل 10 لتر","nameEn":"Bentonite clumping litter, 10 L","specAr":"10 لتر · 8 كجم","specEn":"10 L · 8 kg","blurbAr":"بيلزق في أقل من دقيقة، فبتشيل كتلة واحدة مش الصينية كلها. بيغبّر وقت ما تحطه، فحطه على مهلك.","blurbEn":"Clumps in under a minute, so you lift one lump and not the whole tray. Dusty when you pour it, so pour slow.","bestSeller":true,"sort":70,"partsTotalCents":null,"contents":[],"variants":[{"sku":"litter-bentonite-default","labelAr":"10 لتر · 8 كجم","labelEn":"10 L · 8 kg","priceCents":28500,"isDefault":true,"sort":0}]},{"slug":"box-open","kind":"single","category":"boxes","image":"../solo/img/12-box-open.jpg","nameAr":"صندوق رمل مفتوح بحرف وكاشطة","nameEn":"Open litter box with rim and scoop","specAr":"60 × 45 × 25 سم","specEn":"60 × 45 × 25 cm","blurbAr":"ضهر عالي وحرف بيلف على الحرف فبيحفظ الرمل جوه. بييجي معاه كاشطة، مفيش حاجة تانية تشتريها.","blurbEn":"High back and a clip-on rim that keeps litter in. Comes with a scoop, so there is nothing else to buy.","bestSeller":false,"sort":100,"partsTotalCents":null,"contents":[],"variants":[{"sku":"box-open-default","labelAr":"60 × 45 × 25 سم","labelEn":"60 × 45 × 25 cm","priceCents":48000,"isDefault":true,"sort":0}]},{"slug":"toy-wand","kind":"single","category":"toys","image":"../solo/img/15-toy-wand.jpg","nameAr":"عصاية بريشة","nameEn":"Feather wand","specAr":"متر خيط · ريش طبيعي","specEn":"1 m line · real feathers","blurbAr":"متر خيط وريشة في الآخر. عشر دقايق منها أحسن من أي لعبة تسيبها على الأرض.","blurbEn":"A metre of line and a feather on the end. Ten minutes of this is worth more than any toy left on the floor.","bestSeller":false,"sort":130,"partsTotalCents":null,"contents":[],"variants":[{"sku":"toy-wand-default","labelAr":"متر خيط · ريش طبيعي","labelEn":"1 m line · real feathers","priceCents":11000,"isDefault":true,"sort":0}]},{"slug":"travel-soft","kind":"single","category":"travel","image":"../solo/img/23-travel-soft.jpg","nameAr":"شنطة سفر قماش","nameEn":"Soft carrier bag","specAr":"45 × 25 × 25 سم","specEn":"45 × 25 × 25 cm","blurbAr":"شبك من تلات جناب، وبتفتح من فوق فتقدر تشيله من غير مشقة. بتدخل تحت كرسي الطيارة.","blurbEn":"Mesh on three sides, opens at the top so you can lift him in. Fits under an aeroplane seat.","bestSeller":false,"sort":200,"partsTotalCents":null,"contents":[],"variants":[{"sku":"travel-soft-default","labelAr":"45 × 25 × 25 سم","labelEn":"45 × 25 × 25 cm","priceCents":85000,"isDefault":true,"sort":0}]}],"featured":[{"slug":"dry-adult","kind":"single","category":"dry","image":"../solo/../solo/img/2-dry-adult.jpg","nameAr":"دراي فود دجاج للكبار","nameEn":"Adult chicken","specAr":"1.5 كجم · 5 كجم","specEn":"1.5 kg · 5 kg","blurbAr":"أكل كل يوم لقط خلاص كبر، بس لسه بياكل زي الصغير. الدجاج أول مكوّن، 32% بروتين، ومن غير ألوان صناعية.","blurbEn":"Everyday kibble for a grown cat who still eats like a kitten. Chicken first, 32% protein, no added colour.","bestSeller":true,"sort":0,"partsTotalCents":null,"contents":[],"variants":[{"sku":"dry-adult-1.5","labelAr":"1.5 كجم","labelEn":"1.5 kg","priceCents":42000,"isDefault":true,"sort":0},{"sku":"dry-adult-5","labelAr":"5 كجم","labelEn":"5 kg","priceCents":115000,"isDefault":false,"sort":10}]},{"slug":"dry-kitten","kind":"single","category":"dry","image":"../solo/img/3-dry-kitten.jpg","nameAr":"دراي فود دجاج للصغير","nameEn":"Kitten chicken","specAr":"1.5 كجم · 5 كجم","specEn":"1.5 kg · 5 kg","blurbAr":"حبيبات أصغر، دهن أكتر وDHA للسنة الأولى. ابدأ بيه وكمّل لحد ما يتم سنة.","blurbEn":"Smaller kibble, more fat and DHA for the first year. Start here and stay until about twelve months.","bestSeller":true,"sort":10,"partsTotalCents":null,"contents":[],"variants":[{"sku":"dry-kitten-1.5","labelAr":"1.5 كجم","labelEn":"1.5 kg","priceCents":44500,"isDefault":true,"sort":0},{"sku":"dry-kitten-5","labelAr":"5 كجم","labelEn":"5 kg","priceCents":122000,"isDefault":false,"sort":10}]},{"slug":"wet-tuna","kind":"single","category":"wet","image":"../solo/img/6-wet-tuna.jpg","nameAr":"تونة في جيلي 80 جم","nameEn":"Tuna in jelly, 80 g","specAr":"80 جم · علبة","specEn":"80 g can","blurbAr":"شرايح تونة في جيلي طري. العلبة اللي أغلب القطط هتاكلها من أول مرة.","blurbEn":"Whole tuna flakes in a soft jelly. The can most cats will eat on the first try.","bestSeller":true,"sort":40,"partsTotalCents":null,"contents":[],"variants":[{"sku":"wet-tuna-1","labelAr":"علبة","labelEn":"One can","priceCents":4500,"isDefault":true,"sort":0},{"sku":"wet-tuna-12","labelAr":"12 علبة","labelEn":"12 cans","priceCents":48000,"isDefault":false,"sort":10}]}],"copy":{"meta.title":{"ar":"Solo — مستلزمات قطط في الأقصر","en":"Solo — cat supplies in Luxor"},"meta.desc":{"ar":"دراي فود وأكل معلّب ورمل وصناديق ولعب وشنط سفر للقطط. توصيل في الأقصر كلها ودفع عند الباب.","en":"Dry food, wet food, litter, boxes, toys and carriers for cats. Delivered across Luxor, paid at the door."},"bar.note":{"ar":"الأقصر · دفع عند الباب","en":"Luxor · cash on delivery"},"shop.count":{"ar":"{n} منتج","en":"{n} pieces"},"foot.wa":{"ar":"واتساب","en":"WhatsApp"},"foot.phone":{"ar":"تليفون","en":"Phone"},"foot.ig":{"ar":"إنستجرام","en":"Instagram"},"foot.pending":{"ar":"رقم المحل بيتضاف قبل النشر","en":"The shop's number goes in before launch"},"skip":{"ar":"روح على المتجر","en":"Skip to the shop"},"nav.cart":{"ar":"السلة","en":"Cart"},"nav.switch":{"ar":"English","en":"عربي"},"nav.switchLabel":{"ar":"غيّر اللغة للإنجليزي","en":"Switch the page to Arabic"},"hero.eyebrow":{"ar":"مستلزمات قطط · الأقصر","en":"Cat supplies · Luxor"},"hero.lede":{"ar":"دراي فود وأكل معلّب ورمل وصناديق ولعب وشنط سفر، مختارين للقطط اللي عايشة هنا فعلاً. بنوصّل في الأقصر كلها، والدفع عند الباب.","en":"Dry food, wet food, litter, boxes, toys and carriers, picked for the cats that actually live here. We deliver across Luxor and you pay at the door."},"hero.cta1":{"ar":"اتفرج على المتجر","en":"Shop everything"},"hero.cta2":{"ar":"ابدأ بإيه؟","en":"What to buy first"},"hero.note":{"ar":"اطلب على واتساب، بنرد في دقايق.","en":"Order on WhatsApp. We reply in minutes."},"hero.stamp":{"ar":"SOLO · LUXOR · CAT SUPPLIES · ","en":"SOLO · LUXOR · CAT SUPPLIES · "},"hero.count":{"ar":"منتج","en":"pieces"},"ticker.1":{"ar":"توصيل في الأقصر كلها","en":"Delivery across Luxor"},"ticker.2":{"ar":"دفع عند الباب","en":"Cash on delivery"},"ticker.3":{"ar":"توصيل مجاني فوق 600 ج.م","en":"Free delivery over 600 EGP"},"ticker.4":{"ar":"اطلب على واتساب","en":"Order on WhatsApp"},"ticker.5":{"ar":"طلب قبل 4 العصر يوصلك نفس اليوم","en":"Order before 4pm, same day"},"best.title":{"ar":"الأكثر طلباً","en":"Best sellers"},"best.sub":{"ar":"اللي بيخلص من المحل الأول","en":"What leaves the shop fastest"},"shop.title":{"ar":"المتجر","en":"The shop"},"shop.all":{"ar":"الكل","en":"Everything"},"shop.empty":{"ar":"مفيش حاجة في القسم ده لوحده.","en":"Nothing in that corner on its own."},"shop.emptyCta":{"ar":"شوف كل حاجة","en":"Show everything"},"boxes.title":{"ar":"بوكسات","en":"Boxes"},"boxes.sub":{"ar":"باقة واحدة أرخص من إنك تجمع الحاجات لوحدها","en":"One box, cheaper than buying the parts"},"boxes.add":{"ar":"حط البوكس في السلة","en":"Add the box"},"boxes.in":{"ar":"جواه","en":"Inside"},"boxes.save":{"ar":"بتوفّر","en":"You save"},"advice.title":{"ar":"قبل ما تشتري","en":"Before you buy"},"advice.sub":{"ar":"تلات حاجات بتفرق أكتر من السعر","en":"Three things that matter more than the price"},"advice.1.h":{"ar":"تختار رمل إزاي","en":"Picking a litter"},"advice.1.p":{"ar":"البنتونيت بيلزق أحسن من الكل. التوفو أخف وبيتشطف في الحمام. السيليكا بتعيش أطول بس أغلى في الكيس. شقة صغيرة: توفو. بيت فيه حوش: بنتونيت.","en":"Bentonite clumps harder than anything else. Tofu is lighter and flushes. Silica lasts longest and costs most per bag. Small flat: tofu. House with a yard: bentonite."},"advice.2.h":{"ar":"تغيّر الأكل إزاي","en":"Switching food"},"advice.2.p":{"ar":"على سبع أيام: تلات ترباع قديم وربع جديد، بعدين نص ونص، بعدين العكس. القط اللي بيرجّع هو قط اتغيّرله الأكل بسرعة.","en":"Over seven days: three quarters old and one quarter new, then half and half, then the other way round. A cat that throws up was switched too fast."},"advice.3.h":{"ar":"مقاس شنطة السفر","en":"Sizing a carrier"},"advice.3.p":{"ar":"لازم يقف ويتلف جواه. لو لازم ينحني، يبقى مش مقاسه. الوسط بيكفي أغلب القطط، والذكور الكبيرة عايزة كبير.","en":"He should stand up and turn around inside it. If he has to crouch, it is the wrong one. Medium fits most adults; the big males need large."},"delivery.title":{"ar":"التوصيل والدفع","en":"Delivery and payment"},"delivery.sub":{"ar":"من غير كروت ومن غير تحويل","en":"No cards, no transfers"},"delivery.1.h":{"ar":"الأقصر كلها","en":"All of Luxor"},"delivery.1.p":{"ar":"25 ج.م جوه مدينة الأقصر، ومجاني فوق 600 ج.م. طلب قبل 4 العصر يوصلك نفس اليوم، وبعد كده تاني يوم.","en":"25 EGP inside Luxor city, free over 600 EGP. Ordered before 4pm it comes the same day; after that, the next day."},"delivery.2.h":{"ar":"دفع عند الباب","en":"Cash on delivery"},"delivery.2.p":{"ar":"بتدفع للسواق وإنت شايل الكرتونة في إيدك. مفيش كارت ومفيش تحويل ومفيش حاجة بتتدفع قبل.","en":"You pay the driver with the box in your hands. No card, no transfer, nothing paid up front."},"delivery.3.h":{"ar":"الطلب على واتساب","en":"Orders on WhatsApp"},"delivery.3.p":{"ar":"جمّع طلبك هنا وبعدين ابعته على واتساب. بنأكد المتاح والميعاد في نفس المحادثة.","en":"Build the order here, then send it on WhatsApp. We confirm stock and the time in the same conversation."},"footer.about":{"ar":"Solo محل مستلزمات قطط في الأقصر. اللي مكتوب متاح، واللي مش متاح بنقولك عليه.","en":"Solo is a cat supplies shop in Luxor. What is written here is in stock; what is not, we tell you."},"footer.contact":{"ar":"كلّمنا","en":"Talk to us"},"footer.hours":{"ar":"كل يوم، من 10 الصبح لـ10 بالليل","en":"Every day, 10am to 10pm"},"footer.where":{"ar":"مدينة الأقصر، مصر","en":"Luxor city, Egypt"},"footer.rights":{"ar":"الأسعار بالجنيه المصري.","en":"Prices in Egyptian pounds."},"cart.title":{"ar":"السلة","en":"Your cart"},"cart.empty":{"ar":"السلة فاضية. ابدأ بالأكل.","en":"Nothing in here yet. Start with the food."},"cart.emptyCta":{"ar":"روح على المتجر","en":"Back to the shop"},"cart.subtotal":{"ar":"المجموع","en":"Subtotal"},"cart.delivery":{"ar":"التوصيل","en":"Delivery"},"cart.total":{"ar":"الإجمالي","en":"Total"},"cart.checkout":{"ar":"كمّل الطلب","en":"Continue to order"},"cart.back":{"ar":"رجوع للسلة","en":"Back to the cart"},"cart.remove":{"ar":"شيل","en":"Remove"},"cart.item":{"ar":"قطعة","en":"item"},"cart.items":{"ar":"قطعة","en":"items"},"cart.freeLeft":{"ar":"فاضل {n} ج.م وتوصيل الأقصر يبقى مجاني","en":"{n} EGP more and Luxor delivery is free"},"cart.freeDone":{"ar":"التوصيل جوه الأقصر مجاني","en":"Free delivery inside Luxor"},"cart.freeBar":{"ar":"توصيل مجاني فوق {n} ج.م","en":"Free delivery over {n} EGP"},"cart.note":{"ar":"بنكلمك قبل ما الطلب يطلع.","en":"We call before anything ships."},"co.title":{"ar":"بيانات التوصيل","en":"Where it goes"},"co.name":{"ar":"الاسم","en":"Name"},"co.phone":{"ar":"الموبايل","en":"Phone"},"co.area":{"ar":"المنطقة","en":"Area"},"co.areaIn":{"ar":"جوه مدينة الأقصر","en":"Inside Luxor city"},"co.areaOut":{"ar":"باقي محافظات مصر","en":"Elsewhere in Egypt"},"co.address":{"ar":"العنوان","en":"Address"},"co.addressPh":{"ar":"الشارع ورقم العمارة وأقرب علامة","en":"Street, building number, nearest landmark"},"co.note":{"ar":"ملاحظة (اختياري)","en":"Note (optional)"},"co.notePh":{"ar":"مثلاً: بعد العصر، أو نوع الرمل اللي بتاخده","en":"e.g. after 5pm, or the litter he already eats"},"co.send":{"ar":"ابعت الطلب على واتساب","en":"Send the order on WhatsApp"},"co.copy":{"ar":"انسخ الطلب","en":"Copy the order"},"co.copied":{"ar":"الطلب اتنسخ. ابعته على واتساب.","en":"Order copied. Paste it into WhatsApp."},"co.noNumber":{"ar":"رقم واتساب المحل لسه مش متسجّل هنا. انسخ الطلب وابعته على رقم المحل، وهنأكده في نفس اليوم.","en":"The shop's WhatsApp number is not set up here yet. Copy the order and send it to the shop's number; we confirm the same day."},"co.copyCta":{"ar":"انسخ الطلب وابعته للمحل","en":"Copy the order and send it to the shop"},"co.errName":{"ar":"الاسم لو سمحت.","en":"Name, please."},"co.errPhone":{"ar":"رقم موبايل نكلمه عليه.","en":"A phone number we can call."},"co.errAddress":{"ar":"العنوان بالشارع ورقم العمارة.","en":"An address with a street and a building number."},"co.doneTitle":{"ar":"الطلب جاهز","en":"Order ready"},"co.doneBody":{"ar":"بعته على واتساب وهنرد عليك بتأكيد المتاح والميعاد.","en":"Send it on WhatsApp and we reply with stock and the delivery time."},"co.doneNote":{"ar":"بنحتفظ بالطلب ده كمرجع لو حصل أي التباس.","en":"Keep the reference in case anything needs checking."},"co.totalLine":{"ar":"الإجمالي {n} ج.م مع التوصيل","en":"{n} EGP including delivery"},"sheet.add":{"ar":"حط في السلة","en":"Add to cart"},"sheet.qty":{"ar":"الكمية","en":"Quantity"},"sheet.pick":{"ar":"اختار الأول","en":"Pick one first"},"sheet.hint":{"ar":"دفع عند الباب · توصيل في الأقصر كلها · من 25 ج.م","en":"Cash on delivery · across Luxor · from 25 EGP"},"sheet.close":{"ar":"اقفل","en":"Close"},"sheet.added":{"ar":"اتحط في السلة","en":"Added to the cart"},"lang.changed":{"ar":"بقى عربي","en":"Switched to English"},"auth.title":{"ar":"تسجيل الدخول","en":"Sign in"},"auth.sub":{"ar":"عشان تتابع طلباتك وتشوف اللي طلبته قبل كده.","en":"So you can follow your orders and see what you bought before."},"auth.email":{"ar":"الإيميل","en":"Email"},"auth.password":{"ar":"الباسورد","en":"Password"},"auth.signIn":{"ar":"دخول","en":"Sign in"},"auth.signUp":{"ar":"اعمل حساب","en":"Create account"},"auth.signOut":{"ar":"خروج","en":"Sign out"},"auth.toggleSignUp":{"ar":"معندكش حساب؟ اعمل واحد","en":"No account yet? Create one"},"auth.toggleSignIn":{"ar":"عندك حساب؟ ادخل","en":"Already have an account? Sign in"},"auth.err":{"ar":"الإيميل أو الباسورد مش مظبوط.","en":"That email or password is not right."},"auth.weak":{"ar":"الباسورد لازم 8 حروف على الأقل.","en":"The password needs at least 8 characters."},"auth.checkEmail":{"ar":"بعتنالك إيميل تأكيد. افتحه وبعدين سجّل الدخول.","en":"We sent a confirmation email. Open it, then sign in."},"auth.orders":{"ar":"طلباتي","en":"My orders"},"auth.offline":{"ar":"تسجيل الدخول مش متظبط على السيرفر لسه.","en":"Sign-in is not configured on the server yet."},"checkout.title":{"ar":"تأكيد الطلب","en":"Confirm the order"},"checkout.payCod":{"ar":"دفع عند الباب","en":"Cash on delivery"},"checkout.payCard":{"ar":"بطاقة (Paymob)","en":"Card (Paymob)"},"checkout.payCardNote":{"ar":"هتتحول لصفحة Paymob الآمنة. الطلب بيتأكد بعد ما الدفع يتم.","en":"You go to Paymob's secure page. The order is confirmed once the payment succeeds."},"checkout.place":{"ar":"أكّد الطلب","en":"Place the order"},"checkout.placing":{"ar":"بنأكد الطلب...","en":"Placing the order..."},"checkout.done":{"ar":"وصلنا طلبك","en":"We have your order"},"checkout.ref":{"ar":"رقم الطلب","en":"Order number"},"checkout.failed":{"ar":"الطلب مطلعش. جرّب تاني.","en":"The order did not go through. Try again."},"checkout.loginHint":{"ar":"تقدر تطلب من غير حساب. لو دخلت، هتلاقي الطلب في «طلباتي».","en":"You can order without an account. If you sign in, the order shows up under My orders."},"checkout.cardUnavailable":{"ar":"الدفع بالبطاقة لسه مش متظبط على السيرفر.","en":"Card payment is not configured on the server yet."},"checkout.paid":{"ar":"الدفع تم، والطلب اتأكد.","en":"Payment went through and the order is confirmed."},"checkout.unpaid":{"ar":"الطلب مستني الدفع.","en":"The order is waiting for payment."},"cart.continue":{"ar":"كمّل الطلب","en":"Continue"},"cart.qty":{"ar":"الكمية","en":"Quantity"},"orders.title":{"ar":"طلباتي","en":"My orders"},"orders.empty":{"ar":"مفيش طلبات لسه.","en":"No orders yet."},"orders.date":{"ar":"التاريخ","en":"Date"},"orders.statusLabel":{"ar":"الحالة","en":"Status"},"orders.items":{"ar":"الطلب","en":"Order"},"status.pending":{"ar":"مستلم","en":"Received"},"status.confirmed":{"ar":"متأكد","en":"Confirmed"},"status.out_for_delivery":{"ar":"مع السواق","en":"Out for delivery"},"status.delivered":{"ar":"اتسلّم","en":"Delivered"},"status.cancelled":{"ar":"اتلغى","en":"Cancelled"},"pay.unpaid":{"ar":"متدفعش","en":"Unpaid"},"pay.paid":{"ar":"اتدفع","en":"Paid"},"pay.failed":{"ar":"الدفع فشل","en":"Payment failed"},"pay.refunded":{"ar":"اترجّع","en":"Refunded"},"demo.note":{"ar":"دي نسخة شغالة على كتالوج المتجر من غير قاعدة بيانات. الطلبات مش بتتحفظ.","en":"This is running on the shop's catalogue without a database. Orders are not saved."},"hero.best":{"ar":"أحسن أكل لقطتك","en":"Best Food For Your Cat"},"hero.bestSub":{"ar":"دراي ومعلّب ورمل ولعب، مختارين للقطط اللي عايشة في الأقصر. توصيل لكل المدينة ودفع عند الباب.","en":"Dry, wet, litter and toys, picked for the cats that live in Luxor. Delivered across the city, paid at the door."},"home.featured":{"ar":"أكل مختار","en":"Featured Cat Food"},"home.featuredSub":{"ar":"اللي بيخلص من المحل الأول","en":"What leaves the shop fastest"},"home.categories":{"ar":"اتفرج على الأقسام","en":"Shop by category"},"home.products":{"ar":"منتجات","en":"Products"},"home.viewAll":{"ar":"شوف الكل","en":"View all"},"home.trust1":{"ar":"توصيل في الأقصر كلها","en":"Delivery across Luxor"},"home.trust2":{"ar":"دفع عند الباب","en":"Pay at the door"},"home.trust3":{"ar":"توصيل مجاني فوق 600 ج.م","en":"Free delivery over 600 EGP"},"footer.whatsapp":{"ar":"واتساب","en":"WhatsApp"},"footer.address":{"ar":"مدينة الأقصر، مصر","en":"Luxor city, Egypt"},"preview.note":{"ar":"دي معاينة ستاتيك: السلة شغالة في المتصفح، بس مفيش طلبات بتتحفظ ومفيش تسجيل دخول.","en":"Static preview: the cart works in the browser, but orders are not saved and there is no sign-in."}}};</script>
+<script>
+/* Solo — static preview. No server: the cart lives in localStorage and nothing
+   is sent anywhere. The banner at the top of the page says the same thing. */
+(function () {
+  var D = window.SOLO;
+  var CART_KEY = "solo_preview_cart";
+  var LANG_KEY = "solo_preview_lang";
+  var lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
+  var cart = readCart();
+  var area = "inside";
+  var open = false;
+
+  function readCart() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return Array.isArray(raw) ? raw.filter(function (l) { return l && typeof l.sku === "string" && l.q > 0; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+
+  function t(key, vars) {
+    var entry = D.copy[key];
+    var text = entry ? entry[lang] : key;
+    if (vars) Object.keys(vars).forEach(function (k) { text = text.split("{" + k + "}").join(vars[k]); });
+    return text;
+  }
+  function pick(ar, en) { return lang === "ar" ? ar : en; }
+  function money(cents) {
+    var pounds = cents / 100;
+    var text = Number.isInteger(pounds) ? pounds.toLocaleString("en-US") : pounds.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return text + " " + (lang === "ar" ? "ج.م" : "EGP");
+  }
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function findProduct(slug) {
+    var all = D.home.concat(D.featured);
+    for (var i = 0; i < all.length; i++) if (all[i].slug === slug) return all[i];
+    return null;
+  }
+  function variantOf(product, sku) {
+    for (var i = 0; i < product.variants.length; i++) if (product.variants[i].sku === sku) return product.variants[i];
+    return product.variants[0];
+  }
+  function cartCount() { return cart.reduce(function (n, l) { return n + l.q; }, 0); }
+  function subtotal() {
+    return cart.reduce(function (sum, line) {
+      var product = findProduct(line.slug);
+      if (!product) return sum;
+      return sum + variantOf(product, line.sku).priceCents * line.q;
+    }, 0);
+  }
+  function deliveryFee() {
+    var sub = subtotal();
+    if (area === "inside" && sub >= D.delivery.freeOverCents) return 0;
+    return area === "inside" ? D.delivery.insideCents : D.delivery.outsideCents;
+  }
+
+  var CAT_MARK = '<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTb2xvIj4KICA8cGF0aCBkPSJNMTAgMjAgOCA4bDEwIDZoMTJsMTAtNi0yIDEyYzEuNCAyLjYgMiA1LjMgMiA4IDAgNy43LTcuMiAxMi0xNiAxMlM4IDM1LjcgOCAyOGMwLTIuNy42LTUuNCAyLThaIiBmaWxsPSIjQkY1QTM0Ii8+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSIyNyIgcj0iMi4xIiBmaWxsPSIjRkZGQ0Y2Ii8+CiAgPGNpcmNsZSBjeD0iMzAiIGN5PSIyNyIgcj0iMi4xIiBmaWxsPSIjRkZGQ0Y2Ii8+CiAgPHBhdGggZD0iTTIyIDMyLjVoNGwtMiAyLjYtMi0yLjZaIiBmaWxsPSIjRkZGQ0Y2Ii8+Cjwvc3ZnPgo=" alt="" aria-hidden="true">';
+
+  function card(product) {
+    var variant = variantOf(product, null);
+    return (
+      '<article class="card">' +
+        '<img src="../solo/img/' + product.image.split("/").pop() + '" alt="' + esc(pick(product.nameAr, product.nameEn)) + '" loading="lazy">' +
+        '<div class="card-body">' +
+          '<strong>' + esc(pick(product.nameAr, product.nameEn)) + '</strong>' +
+          '<span class="spec">' + esc(pick(product.specAr, product.specEn) || "") + '</span>' +
+          '<div class="card-foot">' +
+            '<span class="price">' + money(variant.priceCents) + '</span>' +
+            '<button class="add" data-add="' + product.slug + '" data-sku="' + variant.sku + '">' + t("sheet.add") + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>'
+    );
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    var app = document.getElementById("app");
+    app.innerHTML =
+      '<div class="bar"><div class="wrap bar-in">' +
+        '<a class="logo" href="#top">' + CAT_MARK + '<span>' + esc(D.brand) + '</span></a>' +
+        '<nav>' +
+          '<a class="link" href="#shop">' + t("shop.title") + '</a>' +
+          '<button class="pill" data-lang>' + t("nav.switch") + '</button>' +
+          '<button class="cart-btn" data-open>' + t("nav.cart") + (cartCount() ? '<span class="count">' + cartCount() + '</span>' : '') + '</button>' +
+        '</nav>' +
+      '</div></div>' +
+
+      '<div class="wrap" id="top">' +
+        '<p class="notice">' + t("preview.note") + '</p>' +
+
+        '<section class="hero">' +
+          '<div>' +
+            '<p class="eyebrow">' + t("hero.eyebrow") + '</p>' +
+            '<h1>' + t("hero.best") + '</h1>' +
+            '<p class="sub">' + t("hero.bestSub") + '</p>' +
+            '<div class="actions">' +
+              '<a class="btn btn-primary" href="#shop">' + t("hero.cta1") + '</a>' +
+              '<a class="btn btn-ghost" href="#categories">' + t("home.categories") + '</a>' +
+            '</div>' +
+            '<div class="trust"><span>· ' + t("home.trust1") + '</span><span>· ' + t("home.trust2") + '</span><span>· ' + t("home.trust3") + '</span></div>' +
+          '</div>' +
+          '<div class="hero-art">' +
+            '<img src="2-hero-cat.jpg" alt="' + esc(t("hero.best")) + '">' +
+            '<div class="badge"><small>' + t("co.areaIn") + '</small><strong>' + money(D.delivery.insideCents) + '</strong></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="section" id="categories">' +
+          '<div class="section-head"><h2>' + t("home.categories") + '</h2></div>' +
+          '<div class="cats">' + D.categories.map(function (category) {
+            return '<a class="cat" href="#shop"><strong>' + esc(pick(category.nameAr, category.nameEn)) + '</strong><span>' +
+              (D.home.filter(function (p) { return p.category === category.id; }).length + D.featured.filter(function (p) { return p.category === category.id; }).length) +
+              ' ' + t("home.products") + '</span></a>';
+          }).join("") + '</div>' +
+        '</section>' +
+
+        '<section class="section">' +
+          '<div class="section-head"><div><h2>' + t("home.featured") + '</h2><p class="hint">' + t("home.featuredSub") + '</p></div>' +
+            '<a class="hint" href="#shop">' + t("home.viewAll") + '</a></div>' +
+          '<div class="grid">' + D.featured.map(card).join("") + '</div>' +
+        '</section>' +
+
+        '<section class="section" id="shop">' +
+          '<div class="section-head"><div><h2>' + t("shop.title") + '</h2><p class="hint">' + D.home.length + ' ' + t("home.products") + '</p></div></div>' +
+          '<div class="grid">' + D.home.map(card).join("") + '</div>' +
+        '</section>' +
+
+        '<section class="band">' +
+          '<div><strong>' + t("home.trust1") + '</strong><p>' + t("delivery.1.p") + '</p></div>' +
+          '<div><strong>' + t("home.trust2") + '</strong><p>' + t("delivery.2.p") + '</p></div>' +
+          '<div><strong>' + t("delivery.3.h") + '</strong><p>' + t("delivery.3.p") + '</p></div>' +
+        '</section>' +
+      '</div>' +
+
+      '<footer><div class="wrap foot">' +
+        '<div><p class="brand">' + CAT_MARK + esc(D.brand) + '</p><p>' + t("footer.about") + '</p></div>' +
+        '<div><strong>' + t("footer.contact") + '</strong><p>' + t("footer.whatsapp") + ': ' + t("foot.pending") + '</p><p>' + t("footer.address") + '</p><p>' + t("footer.hours") + '</p></div>' +
+        '<div><strong>' + t("delivery.title") + '</strong><p>' + t("co.areaIn") + ' · ' + money(D.delivery.insideCents) + '</p><p>' + t("co.areaOut") + ' · ' + money(D.delivery.outsideCents) + '</p><p>' + t("cart.freeBar", { n: (D.delivery.freeOverCents / 100).toLocaleString("en-US") }) + '</p><p>' + t("footer.rights") + '</p></div>' +
+      '</div></footer>' +
+      '<div class="scrim" data-close aria-hidden="' + (!open) + '"></div>';
+
+    renderCart();
+    bind();
+  }
+
+  function renderCart() {
+    var aside = document.getElementById("cart");
+    aside.setAttribute("aria-hidden", String(!open));
+
+    if (!cart.length) {
+      aside.innerHTML =
+        '<div class="cart-head"><h3>' + t("cart.title") + '</h3><button class="pill" data-close>' + t("sheet.close") + '</button></div>' +
+        '<p style="margin-top:24px;color:var(--brown-soft)">' + t("cart.empty") + '</p>' +
+        '<a class="btn btn-primary" href="#shop" data-close style="margin-top:16px;text-align:center">' + t("cart.emptyCta") + '</a>';
+      bind();
+      return;
+    }
+
+    var sub = subtotal();
+    var fee = deliveryFee();
+    var gap = Math.max(0, D.delivery.freeOverCents - sub);
+
+    aside.innerHTML =
+      '<div class="cart-head"><h3>' + t("cart.title") + '</h3><button class="pill" data-close>' + t("sheet.close") + '</button></div>' +
+      cart.map(function (line, index) {
+        var product = findProduct(line.slug);
+        if (!product) return "";
+        var variant = variantOf(product, line.sku);
+        return '<div class="cart-line">' +
+          '<div class="info"><strong>' + esc(pick(product.nameAr, product.nameEn)) + '</strong>' +
+          '<span class="spec">' + esc(pick(variant.labelAr, variant.labelEn)) + '</span>' +
+          '<span class="price">' + money(variant.priceCents * line.q) + '</span></div>' +
+          '<div class="stepper"><button data-step="-1" data-index="' + index + '">−</button><span>' + line.q + '</span><button data-step="1" data-index="' + index + '">+</button></div>' +
+        '</div>';
+      }).join("") +
+      '<div class="totals">' +
+        '<div class="row"><span>' + t("cart.subtotal") + '</span><span>' + money(sub) + '</span></div>' +
+        '<select data-area>' +
+          '<option value="inside"' + (area === "inside" ? " selected" : "") + '>' + t("co.areaIn") + ' · ' + money(D.delivery.insideCents) + '</option>' +
+          '<option value="outside"' + (area === "outside" ? " selected" : "") + '>' + t("co.areaOut") + ' · ' + money(D.delivery.outsideCents) + '</option>' +
+        '</select>' +
+        '<div class="row"><span>' + t("cart.delivery") + '</span><span>' + (fee === 0 ? t("cart.freeDone") : money(fee)) + '</span></div>' +
+        '<div class="row grand"><span>' + t("cart.total") + '</span><span>' + money(sub + fee) + '</span></div>' +
+      '</div>' +
+      '<p class="cart-note">' + (gap > 0 ? t("cart.freeLeft", { n: (gap / 100).toLocaleString("en-US") }) + ". " : "") + t("preview.note") + '</p>';
+
+    bind();
+  }
+
+  function bind() {
+    document.querySelectorAll("[data-lang]").forEach(function (button) {
+      button.onclick = function () {
+        lang = lang === "ar" ? "en" : "ar";
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        render();
+      };
+    });
+    document.querySelectorAll("[data-open]").forEach(function (button) {
+      button.onclick = function () { open = true; render(); };
+    });
+    document.querySelectorAll("[data-close]").forEach(function (element) {
+      element.onclick = function () { open = false; render(); };
+    });
+    document.querySelectorAll("[data-add]").forEach(function (button) {
+      button.onclick = function () {
+        var slug = button.getAttribute("data-add");
+        var sku = button.getAttribute("data-sku");
+        var line = cart.filter(function (l) { return l.sku === sku; })[0];
+        if (line) line.q = Math.min(20, line.q + 1);
+        else cart.push({ slug: slug, sku: sku, q: 1 });
+        saveCart();
+        open = true;
+        render();
+      };
+    });
+    document.querySelectorAll("[data-step]").forEach(function (button) {
+      button.onclick = function () {
+        var index = Number(button.getAttribute("data-index"));
+        var step = Number(button.getAttribute("data-step"));
+        if (!cart[index]) return;
+        cart[index].q += step;
+        if (cart[index].q < 1) cart.splice(index, 1);
+        saveCart();
+        render();
+      };
+    });
+    var select = document.querySelector("[data-area]");
+    if (select) select.onchange = function () { area = select.value; render(); };
+  }
+
+  render();
+})();
+
+</script>
+</body>
+</html>
