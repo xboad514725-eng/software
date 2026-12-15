@@ -132,7 +132,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     radial-gradient(60% 40% at 10% 90%,rgba(224,27,46,.08) 0%,rgba(224,27,46,0) 70%),
     var(--ink);
 }
-.hero-word{margin:0;width:100%;user-select:none;pointer-events:none}
+.hero-word{margin:0;width:100%;padding:0 8px;user-select:none;pointer-events:none}
+@media (max-width:559px){.nav-right .btn-red{display:none}}
 .hero-word svg{display:block;width:100%;height:auto;overflow:visible}
 .hero-word text{
   font-family:var(--sans);font-weight:900;font-size:196px;letter-spacing:-.01em;
